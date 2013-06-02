@@ -1,16 +1,16 @@
 Dirmi is replacement for Java RMI which supports bidirectional remote objects and many more features, including:
 
 * [[Asynchronous Method|Asynchronous methods]]
-* Remote call timeouts [http://dirmi.sourceforge.net/apidocs/org/cojen/dirmi/Timeout.html]
-* Customizable remote exceptions [http://dirmi.sourceforge.net/apidocs/org/cojen/dirmi/RemoteFailure.html]
+* Remote call timeouts [http://cojen.github.io/Dirmi/javadoc/org/cojen/dirmi/Timeout.html]
+* Customizable remote exceptions [http://cojen.github.io/Dirmi/javadoc/org/cojen/dirmi/RemoteFailure.html]
 * [[Remote Callback|Callbacks]]
-* Streams [http://dirmi.sourceforge.net/apidocs/org/cojen/dirmi/Pipe.html]
-* Completion queues [http://dirmi.sourceforge.net/apidocs/org/cojen/dirmi/Completion.html]
-* Batched methods [http://dirmi.sourceforge.net/apidocs/org/cojen/dirmi/Batched.html]
-* Disposable objects [http://dirmi.sourceforge.net/apidocs/org/cojen/dirmi/Disposer.html]
-* Closeable sessions [http://dirmi.sourceforge.net/apidocs/org/cojen/dirmi/Session.html]
-* Thread pool constraints [http://dirmi.sourceforge.net/apidocs/org/cojen/dirmi/Environment.html]
-* Custom class loaders [http://dirmi.sourceforge.net/apidocs/org/cojen/dirmi/ClassResolver.html]
+* Streams [http://cojen.github.io/Dirmi/javadoc/org/cojen/dirmi/Pipe.html]
+* Completion queues [http://cojen.github.io/Dirmi/javadoc/org/cojen/dirmi/Completion.html]
+* Batched methods [http://cojen.github.io/Dirmi/javadoc/org/cojen/dirmi/Batched.html]
+* Disposable objects [http://cojen.github.io/Dirmi/javadoc/org/cojen/dirmi/Disposer.html]
+* Closeable sessions [http://cojen.github.io/Dirmi/javadoc/org/cojen/dirmi/Session.html]
+* Thread pool constraints [http://cojen.github.io/Dirmi/javadoc/org/cojen/dirmi/Environment.html]
+* Custom class loaders [http://cojen.github.io/Dirmi/javadoc/org/cojen/dirmi/ClassResolver.html]
 
 Dirmi is designed for high performance, and it [[Performance|exceeds]] the performance of Java RMI. Unlike RMI, Dirmi does not have any firewall restrictions. Only one port needs to be opened for accepting sockets, and both client and server can export remote objects through it.
 
