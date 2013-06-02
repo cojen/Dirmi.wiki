@@ -1,0 +1,89 @@
+This page lists various helpful Dirmi coding patterns.
+
+== Cancellation of long operations ==
+
+Sometimes you need a way to cancel a long running operation rather than let the server finish. An Asynchronous method may return a Future or Completion, but the cancel method does nothing. This is because there is no way using a Future to safely notify the server. Interrupting the running thread is generally unsafe, because it causes unpredictable behavior.
+
+In order to notify the server, a special control object must be provided by the server. If the client decides to cancel the operation, it calls an appropriate method on the control object. Creation of the control object requires an additional remote call, but the round trip call can be eliminated by using the Batched annotation.
+
+This example shows a simple interface for searching a remote file system.
+
+<pre>
+public interface RemoteFileAccess extends Remote {
+    @Batched
+    Search prepareSearch() throws RemoteException;
+ 
+    public static interface Search extends Remote {
+        @Asynchronous
+        Completion<Long> count(String prefix) throws RemoteException;
+ 
+        @Asynchronous
+        void stop() throws RemoteException;
+    }
+}
+</pre>
+
+The server implementation might look like so:
+
+<pre>
+public class FileAccessServer implements RemoteFileAccess {
+    private final File mRoot;
+ 
+    private FileAccessServer(File root) {
+        mRoot = root;
+    }
+ 
+    public Search prepareSearch() {
+        return new SearchImpl();
+    }
+ 
+    private class SearchImpl implements Search, Unreferenced {
+        private volatile boolean mStop;
+ 
+        public Completion<Long> count(String prefix) {
+            return Response.complete(count(mRoot, prefix));
+        }
+ 
+        public void stop() {
+            mStop = true;
+        }
+ 
+        public void unreferenced() {
+            stop();
+        }
+ 
+        private long count(File file, String prefix) {
+            if (file.isDirectory()) {
+                long count = 0;
+                File[] files = file.listFiles();
+                if (files != null) {
+                    for (File f : files) {
+                        if (mStop) {
+                            break;
+                        }
+                        count += count(f, prefix);
+                    }
+                }
+                return count;
+            }
+ 
+            return (mStop || !file.getName().startsWith(prefix)) ? 0 : 1;
+        }
+    }
+}
+</pre>
+
+Notice that the SearchImpl class also implements Unreferenced. This allows the search to stop if the remote connection is dropped. The unreferenced method is also called when the client-side Search object is garbage collected. To prevent the search from canceling prematurely, the client must maintain a reference to the Search or Completion object until it no longer needs it.
+
+<pre>
+    RemoteFileAccess access = ...
+ 
+    RemoteFileAccess.Search search = access.prepareSearch();
+    Completion<Long> result = search.count(prefix);
+    try {
+        Long count = result.get(5, TimeUnit.SECONDS);
+        ...
+    } catch (TimeoutException e) {
+        search.stop();
+    }
+</pre>
