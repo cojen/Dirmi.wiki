@@ -1,0 +1,60 @@
+A remote method which is annotated as [http://dirmi.sourceforge.net/apidocs/org/cojen/dirmi/Asynchronous.html Asynchronous] allows remote calls to be made without waiting for a response. The call is still made over a [http://en.wikipedia.org/wiki/Transmission_Control_Protocol TCP] connection, making it reliable. If the TCP send buffer is full, an asynchronous call can still block the current thread.
+
+ public interface WeatherService extends Remote {
+     /**
+      * Update current weather data without waiting for response.
+      */
+     @Asynchronous
+     void updateData(Location loc, WeatherData data) throws RemoteException;
+ 
+     /**
+      * Perform weather prediction, and get the result later.
+      */
+     @Asynchronous
+     Future<WeatherReport> predict(Location loc, int days) throws RemoteException;
+ }
+
+Asynchronous methods are restricted on the type that can be returned, as well as the exception. Return types are limited to void, [http://dirmi.sourceforge.net/apidocs/org/cojen/dirmi/Pipe.html Pipe], [http://dirmi.sourceforge.net/apidocs/org/cojen/dirmi/Completion.html Completion] or [http://java.sun.com/javase/6/docs/api/java/util/concurrent/Future.html Future]. Completion and Future allow any kind of object to be returned, except it is not immediately available. A Completion is a Future which also can be registered with a [[Completion Queue]].
+
+An exception is thrown from an asynchronous method only if there is a communication failure, and so RemoteException must be declared to be thrown. The [http://dirmi.sourceforge.net/apidocs/org/cojen/dirmi/RemoteFailure.html RemoteFailure] annotation can select a different kind of exception.
+
+The implementation of asynchronous methods is straightforward, but returning a value wrapped in a Completion or Future requires special attention. Use the static methods defined in the [http://dirmi.sourceforge.net/apidocs/org/cojen/dirmi/Response.html Response] class to define the wrapped value.
+
+ class WeatherServiceImpl implements WeatherService {
+     public void updateData(Location loc, WeatherData data) {
+         ...
+     }
+ 
+     public Future<WeatherReport> predict(Location loc, int days) {
+         WeatherReport report = ...
+         return Response.complete(report);
+     }
+ }
+
+Any exception thrown from an asynchronous method implementation is not passed to the client. Instead, it is treated as an uncaught exception, and perhaps logged as such. A method which returns Completion or Future can pass an exception to the client as follows:
+
+     public Future<WeatherReport> predict(Location loc, int days) {
+         try {
+             WeatherReport report = ...
+             return Response.complete(report);
+         } catch (PredictException e) {
+             return Response.failure(e);
+         }
+     }
+
+The client can receive the exception like so:
+
+         WeatherService service = ...
+         Future<WeatherReport> futureReport = service.predict(loc, 7);
+         ...
+         try {
+             WeatherReport report = futureReport.get();
+             ...
+         } catch (ExecutionException e) {
+             Throwable cause = e.getCause();
+             if (cause instanceof PredictException) {
+                 ...
+             }
+         }
+
+Asynchronous methods cannot be canceled via the Completion or Future. Calling the cancel method does nothing, and false is always returned. More control over the operation of asynchronous methods is possible when using [[Remote Callback|callbacks]] and [[Pipe|Pipes]].
