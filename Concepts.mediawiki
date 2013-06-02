@@ -1,0 +1,33 @@
+== Session ==
+
+A [http://dirmi.sourceforge.net/apidocs/org/cojen/dirmi/Session.html Session] represents a stateful communication link to a remote endpoint. Internally, a Session manages a pool of TCP connections, and closing a Session closes all of its connections. Sessions are created from an Environment.
+
+An active Session pings its remote endpoint every 2.5 seconds, and if no ping responses are seen within 10 seconds, the Session is automatically closed. These intervals are not currently configurable.
+
+== Environment ==
+
+An [http://dirmi.sourceforge.net/apidocs/org/cojen/dirmi/Environment.html Environment] instance is the entry point into Dirmi. Environments are not global, although applications will often use them as such. Environments allow Sessions to be accepted or connected to, and closing an Environment closes all Sessions created from it.
+
+== Object transport ==
+
+Objects can be transported through sessions if they are [http://java.sun.com/javase/6/docs/api/java/io/Serializable.html Serializable] or [http://java.sun.com/javase/6/docs/api/java/rmi/Remote.html Remote]. Although standard Java object serialization is used for Serializable objects, Sessions reduce the class metadata overhead. A Serializable object is copied completely when transported. Modifications to a serialized object will not affect the instance on the other endpoint.
+
+An object which implements the Remote interface is transported using an identifier, unique to the Session. No object state is ever copied. The sender of a Remote object is a server, and the receiver is a client. Sessions are bidirectional, and the role of server or client only applies to transported objects. On the client side, the Remote instance is actually a ''stub''. Methods invoked upon it are made across the network link between the two Session endpoints.
+
+Remote objects can also be embedded in a Serializable object. This can be used to transport multiple independent Remote objects in a single unit. Remote objects can also be passed via arrays. Any complex graph of Serializable and Remote objects can be transported over a Session.
+
+When a Remote object is transported back to the Session it originated from, it is reconstituted in its original form. Put another way, a remote call cycle is not formed. In the current version of Dirmi, this logic does not apply to Remote objects transported through independent Sessions.
+
+Objects which implement both the Remote and Serializable interfaces are treated as Serializable. This makes it possible to implement a Remote interface and choose which methods should behave as remote and which don't need to. The remote ones delegate to another object, and the local ones operate only on the state that was serialized.
+
+== Remote garbage collection ==
+
+When a Remote object is transported over a Session, there are at least two references to it. One is the local reference, and the other is remote. The object is not eligible for garbage collection until it has no local and remote references to it.
+
+Because a garbage collector runs in response to its own memory pressure, remote references can lead to an excessive amount of memory being consumed. One option is for both endpoints to forcibly run the garbage collector every so often, but this can cause application performance to suffer. Instead, close Sessions to free up memory or use remote [http://dirmi.sourceforge.net/apidocs/org/cojen/dirmi/Disposer.html Disposer] methods.
+
+== Remote methods ==
+
+By default, methods on Remote objects are synchronous. The calling thread writes the request, and it blocks until a response is received. This blocking occurs even if the method returns void, to allow exceptions to propagate to the caller. All remote methods must declare throwing [http://java.sun.com/javase/6/docs/api/java/rmi/RemoteException.html RemoteException], but this behavior can be changed using the [http://dirmi.sourceforge.net/apidocs/org/cojen/dirmi/RemoteFailure.html RemoteFailure] annotation. Additional exceptions can be declared, but they must be Serializable.
+
+Dirmi supports two kinds of asynchronous methods with three different call modes. With an ordinary [[Asynchronous Method]], the calling thread writes the request and immediately flushes the send buffer. The calling thread proceeds without waiting for a response. A [http://dirmi.sourceforge.net/apidocs/org/cojen/dirmi/Batched.html Batched] asynchronous method eventually flushes the send buffer, and it also ensures that the remote endpoint handles all calls in order, by one thread. Any remote method can be annotated as [http://dirmi.sourceforge.net/apidocs/org/cojen/dirmi/Ordered.html Ordered], but only Batched methods guarantee that the same remote thread handles all the calls.
