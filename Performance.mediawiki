@@ -1,0 +1,32 @@
+This page shows several different Dirmi performance benchmarks. All benchmarks are designed to measure ''relative'' performance rather than absolute performance. This basically means that all results must be compared to a similar competing framework.
+
+== Dirmi overhead ==
+
+This test measures the performance overhead in making the simplest possible remote call &mdash; invoke a no-arg remote method and wait for a void response. The results are compared against a simple TCP protocol in which a one-byte message is exchanged. The simple protocol represents the fastest possible request rate on the test machine, and the scores are computed relative to it.
+
+The procedure for each test involved starting the server process, and then running a separate client process. Both ran on the same machine. The client first issued 1000 requests to warm up both the server and client. After that, it measured the time required to invoke the test method 1,000,000 times. Only one client thread was running, and only the default settings were used for framework configuration.
+
+* Java: HotSpot Server VM, 1.6.0_23
+* OS: Windows 7
+* CPU: AMD Athlon X2 Dual Core 3250e 1.50 GHz
+
+
+<table border="1">
+<tr><th>Framework</th><th>Requests per second</th><th>score</th></tr>
+<tr><td>TCP</td><td>15065</td><td>100</td></tr>
+<tr><td>Dirmi</td><td>12389</td><td>82</td></tr>
+<tr><td>RMI</td><td>9197</td><td>61</td></tr>
+<tr><td>SIMON 1.1</td><td>2298</td><td>15</td></tr>
+<tr><td>JRemoting</td><td>2008</td><td>13</td></tr>
+</table>
+
+
+These numbers show the best possible performance for each of the tested frameworks. Marshaling data through remote methods only adds additional overhead.
+
+Source code for this benchmark can be found [http://dirmi.svn.sourceforge.net/viewvc/dirmi/trunk/Benchmark/rpcPerf/ here].
+
+== Dirmi vs. RMI ==
+
+This benchmark shows the performance of RMI compared to Dirmi. It is a modified version of the benchmark provided by the RMI test suite. Both RMI and Dirmi were tested in client/server mode, and both were running on the same host. A lower score is better.
+ 
+<table border="0"> <tr> <td>os.name: </td> <td>Windows XP </td> </tr> <tr> <td>os.arch: </td> <td>x86 </td> </tr> <tr> <td>os.version: </td> <td>5.1 </td> </tr> <tr> <td>java.vm.version: </td> <td>14.0-b16 </td> </tr> <tr> <td>java.vm.vendor: </td> <td>Sun Microsystems Inc. </td> </tr> <tr> <td>java.vm.name: </td> <td>Java HotSpot(TM) Client VM </td> </tr> </table>   <p>  </p><table border="1"> <tr><th># </th><th>Benchmark Name </th><th>RMI Time (ms) </th><th>RMI Score </th><th>Dirmi Time (ms) </th><th>Dirmi Score </th></tr> <tr> <td>0 </td> <td>Warmup </td> <td>6094 </td> <td>0.0 </td> <td>3312 </td> <td>0.0 </td> </tr> <tr> <td>1 </td> <td>Null calls </td> <td>1156 </td> <td>1156.0 </td> <td>656 </td> <td>656.0 </td> </tr> <tr> <td>2 </td> <td>Boolean calls </td> <td>1188 </td> <td>1188.0 </td> <td>671 </td> <td>671.0 </td> </tr> <tr> <td>3 </td> <td>Byte calls </td> <td>1172 </td> <td>1172.0 </td> <td>687 </td> <td>687.0 </td> </tr> <tr> <td>4 </td> <td>Char calls </td> <td>1203 </td> <td>1203.0 </td> <td>672 </td> <td>672.0 </td> </tr> <tr> <td>5 </td> <td>Short calls </td> <td>1204 </td> <td>1204.0 </td> <td>672 </td> <td>672.0 </td> </tr> <tr> <td>6 </td> <td>Int calls </td> <td>1204 </td> <td>1204.0 </td> <td>656 </td> <td>656.0 </td> </tr> <tr> <td>7 </td> <td>Long calls </td> <td>1203 </td> <td>1203.0 </td> <td>672 </td> <td>672.0 </td> </tr> <tr> <td>8 </td> <td>Float calls </td> <td>1203 </td> <td>1203.0 </td> <td>687 </td> <td>687.0 </td> </tr> <tr> <td>9 </td> <td>Double calls </td> <td>1203 </td> <td>1203.0 </td> <td>687 </td> <td>687.0 </td> </tr> <tr> <td>10 </td> <td>Boolean array calls </td> <td>1719 </td> <td>1719.0 </td> <td>1140 </td> <td>1140.0 </td> </tr> <tr> <td>11 </td> <td>Byte array calls </td> <td>1609 </td> <td>1609.0 </td> <td>1016 </td> <td>1016.0 </td> </tr> <tr> <td>12 </td> <td>Char array calls </td> <td>1625 </td> <td>1625.0 </td> <td>1047 </td> <td>1047.0 </td> </tr> <tr> <td>13 </td> <td>Short array calls </td> <td>1641 </td> <td>1641.0 </td> <td>1063 </td> <td>1063.0 </td> </tr> <tr> <td>14 </td> <td>Int array calls </td> <td>1688 </td> <td>1688.0 </td> <td>1094 </td> <td>1094.0 </td> </tr> <tr> <td>15 </td> <td>Long array calls </td> <td>1875 </td> <td>1875.0 </td> <td>1297 </td> <td>1297.0 </td> </tr> <tr> <td>16 </td> <td>Float array calls </td> <td>1734 </td> <td>1734.0 </td> <td>1140 </td> <td>1140.0 </td> </tr> <tr> <td>17 </td> <td>Double array calls </td> <td>1922 </td> <td>1922.0 </td> <td>1375 </td> <td>1375.0 </td> </tr> <tr> <td>18 </td> <td>Small object tree calls </td> <td>4422 </td> <td>4422.0 </td> <td>3797 </td> <td>3797.0 </td> </tr> <tr> <td>19 </td> <td>Object tree calls </td> <td>5813 </td> <td>5813.0 </td> <td>5312 </td> <td>5312.0 </td> </tr> <tr> <td>20 </td> <td>Object array calls </td> <td>12406 </td> <td>12406.0 </td> <td>11953 </td> <td>11953.0 </td> </tr> <tr> <td>21 </td> <td>Remote object array calls </td> <td>51844 </td> <td>51844.0 </td> <td>15188 </td> <td>15188.0 </td> </tr> <tr> <td>22 </td> <td>Proxy array calls </td> <td>10641 </td> <td>10641.0 </td> <td>9890 </td> <td>9890.0 </td> </tr> <tr> <td>23 </td> <td>Exception calls </td> <td>4718 </td> <td>4718.0 </td> <td>3297 </td> <td>3297.0 </td> </tr> <tr> <td colspan="3"><strong>Total score</strong> </td> <td><strong>114393.0</strong></td> <td>&nbsp;</td> <td><strong>64669.0</strong> </td> </tr> </table>
