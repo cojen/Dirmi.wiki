@@ -14,7 +14,6 @@ Dirmi is designed for high performance, and it [[Performance|exceeds]] the perfo
 * Dirmi [[Concepts]]
 * [https://cojen.github.io/Dirmi/javadoc/org.cojen.dirmi/org/cojen/dirmi/package-summary.html Javadocs]
 * [[Coding Patterns]]
-* [[FAQ]]
 
 == Sample ==
 
@@ -22,52 +21,55 @@ Dirmi is superficially similar to Java RMI in that it requires interfaces to def
 
 Here's a simple example interface, which is defined exactly the same as for RMI:
 
- import java.rmi.Remote;
- import java.rmi.RemoteException;
- 
- public interface RemoteExample extends Remote {
-     String talk(String name) throws RemoteException;
- }
+```java
+import org.cojen.dirmi.Remote;
+import org.cojen.dirmi.RemoteException;
+
+public interface HelloDirmi extends Remote {
+    void greetings(String name) throws RemoteException;
+}
+```
 
 Everything else looks different from RMI. The server implementation of the interface looks like so:
 
- import org.cojen.dirmi.Environment;
- 
- public class RemoteExampleServer implements RemoteExample {
-     public static void main(String[] args) throws Exception {
-         Environment env = new Environment();
-         RemoteExample server = new RemoteExampleServer();
-         env.newSessionAcceptor(1234).acceptAll(server);
-     }
- 
-     public String talk(String name) {
-         return "Hello " + name;
-     }
- }
+```java
+import java.net.ServerSocket;
+
+import org.cojen.dirmi.Environment;
+
+public class HelloDirmiServer implements HelloDirmi {
+    public static void main(String[] args) throws Exception {
+        Environment env = Environment.create();
+        env.export("main", new HelloDirmiServer());
+        env.acceptAll(new ServerSocket(1234));
+    }
+
+    @Override
+    public void greetings(String name) {
+        System.out.println("Hello " + name);
+    }
+}
+```
 
 The Environment is a sharable object containing open sessions and pooled threads for executing them. The example is accepting any session on port 1234, and then sending a shared instance of the server to it. Sessions remain open as long as both endpoints are alive and have not explicitly closed it. The client code for establishing the session and receiving the remote object looks like:
 
- import org.cojen.dirmi.Environment;
- import org.cojen.dirmi.Session;
- 
- public class RemoteExampleClient {
-     public static void main(String[] args) throws Exception {
-         Environment env = new Environment();
-         String host = args[0];
-         Session session = env.newSessionConnector(host, 1234).connect();
-         RemoteExample example = (RemoteExample) session.receive();
- 
-         String response = example.talk("Dirmi");
-         System.out.println(response);
- 
-         env.close();
-     }
- }
+```java
+import org.cojen.dirmi.Environment;
+import org.cojen.dirmi.Session;
 
-Like the server, the client needs an Environment for managing sessions. Upon establishing a session, it receives the object sent by the server and casts it to the expected type. The last line in the example explicitly closes the environment, which is required for the JVM to exit promptly. Running the client example produces this output:
+public class HelloDirmiClient {
+    public static void main(String[] args) throws Exception {
+        Environment env = Environment.create();
+        String host = args[0];
+        int port = 1234;
+        Session<HelloDirmi> session = env.connect(HelloDirmi.class, "main", host, port);
+        HelloDirmi client = session.root();
 
- Hello Dirmi
+        client.greetings("Dirmi");
 
-== Performance ==
+        env.close();
+    }
+}
+```
 
-Dirmi is a high performance RMI replacement, outperforming it and other similar frameworks. Results can be found on the [[Performance]] page.
+Like the server, the client needs an Environment for managing sessions. Upon establishing a session, it accesses the root object exported by the server and calls it.
