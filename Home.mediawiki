@@ -12,7 +12,7 @@ Dirmi is designed for high performance, and it [[Performance|exceeds]] the perfo
 == Links ==
 
 * Dirmi [[Concepts]]
-* [http://cojen.github.io/Dirmi/javadoc/org/cojen/dirmi/package-summary.html Javadocs]
+* [https://cojen.github.io/Dirmi/javadoc/org.cojen.dirmi/org/cojen/dirmi/package-summary.html Javadocs]
 * [[Coding Patterns]]
 * [[FAQ]]
 
