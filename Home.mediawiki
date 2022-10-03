@@ -13,7 +13,6 @@ Dirmi doesn't support [https://en.wikipedia.org/wiki/Distributed_garbage_collect
 
 == Links ==
 
-* Dirmi [[Concepts]]
 * [https://cojen.github.io/Dirmi/javadoc/org.cojen.dirmi/org/cojen/dirmi/package-summary.html Javadocs]
 * [[Coding Patterns]]
 
