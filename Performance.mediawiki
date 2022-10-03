@@ -25,7 +25,7 @@ The procedure for each test involved starting the server process, and then runni
 
 These numbers show the best possible performance for each of the tested frameworks. Marshaling data through remote methods only adds additional overhead.
 
-Source code for this benchmark can be found [http://dirmi.svn.sourceforge.net/viewvc/dirmi/trunk/Benchmark/rpcPerf/ here].
+Source code for this benchmark can be found [https://github.com/cojen/Dirmi/tree/v1.1.5/Benchmark/rpcPerf here].
 
 == Dirmi vs. RMI ==
 
