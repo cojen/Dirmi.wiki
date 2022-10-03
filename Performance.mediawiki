@@ -1,3 +1,5 @@
+'''This page shows very old results for Dirmi v1'''
+
 This page shows several different Dirmi performance benchmarks. All benchmarks are designed to measure ''relative'' performance rather than absolute performance. This basically means that all results must be compared to a similar competing framework.
 
 == Dirmi overhead ==
