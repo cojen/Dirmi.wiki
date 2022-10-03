@@ -1,7 +1,0 @@
-== Session ==
-
-A [http://cojen.github.io/Dirmi/javadoc/org.cojen.dirmi/org/cojen/dirmi/Session.html Session] represents a stateful communication link to a remote endpoint. Internally, a Session manages a pool of TCP connections, and closing a Session closes all of its connections. Sessions are created from an Environment.
-
-== Environment ==
-
-An [http://cojen.github.io/Dirmi/javadoc/org.cojen.dirmi/org/cojen/dirmi/Environment.html Environment] instance is the entry point into Dirmi. Environments are not global, although applications will often use them as such. Environments allow Sessions to be accepted or connected to, and closing an Environment closes all Sessions created from it.
