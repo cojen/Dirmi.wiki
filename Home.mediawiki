@@ -1,6 +1,5 @@
-Dirmi is replacement for Java RMI which supports bidirectional remote objects and many more features, including:
+Dirmi is replacement for Java RMI which supports bidirectional remote objects and a few more features, including:
 
-* [[Asynchronous Method|Asynchronous methods]]
 * [http://cojen.github.io/Dirmi/javadoc/org.cojen.dirmi/org/cojen/dirmi/RemoteFailure.html Customizable remote exceptions]
 * [[Remote Callback|Callbacks]]
 * [http://cojen.github.io/Dirmi/javadoc/org.cojen.dirmi/org/cojen/dirmi/Pipe.html Streams]
@@ -12,11 +11,9 @@ Dirmi is designed for high performance, and it [[Performance|exceeds]] the perfo
 
 == Links ==
 
-* Download [http://sourceforge.net/projects/dirmi/files/ Dirmi] and download [http://sourceforge.net/projects/cojen/files/ Cojen]
 * Dirmi [[Concepts]]
 * [http://cojen.github.io/Dirmi/javadoc/org/cojen/dirmi/package-summary.html Javadocs]
 * [[Coding Patterns]]
-* [https://github.com/cojen/Dirmi GitHub project]
 * [[FAQ]]
 
 == Sample ==
