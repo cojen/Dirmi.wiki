@@ -17,7 +17,7 @@ Dirmi doesn't support [https://en.wikipedia.org/wiki/Distributed_garbage_collect
 
 == Sample ==
 
-Dirmi is superficially similar to Java RMI in that it requires interfaces to define remote objects. Like RMI, the interface must extend java.rmi.Remote, and each method must declare throwing the checked exception, java.rmi.RemoteException. Dirmi does allow alternate exceptions to be declared however.
+Dirmi is superficially similar to Java RMI in that it requires interfaces to define remote objects. Like RMI, the interface must extend Remote, and each method must declare throwing RemoteException or a superclass. Dirmi allows alternate exceptions to be declared, using the RemoteFailure annotation.
 
 Here's a simple example interface, which is defined exactly the same as for RMI:
 
