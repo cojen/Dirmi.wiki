@@ -59,7 +59,7 @@ And the server side might be:
                 }
                 if (!listener.progress(progress)) {
                     predictor.stopPrediction();
-                    Session.disposeServer(this);
+                    Session.dispose(listener);
                     return;
                 }
             }
