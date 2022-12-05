@@ -15,6 +15,7 @@ public interface PredictionListener extends Remote {
      */
     boolean progress(double amount) throws RemoteException;
 
+    @Disposer
     void predictionComplete(WeatherReport report) throws RemoteException;
 }
 ```
@@ -58,6 +59,7 @@ And the server side might be:
                 }
                 if (!listener.progress(progress)) {
                     predictor.stopPrediction();
+                    Session.disposeServer(this);
                     return;
                 }
             }
