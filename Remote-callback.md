@@ -59,13 +59,14 @@ And the server side might be:
                 }
                 if (!listener.progress(progress)) {
                     predictor.stopPrediction();
-                    Session.dispose(listener);
                     return;
                 }
             }
             listener.predictionComplete(predictor.getReport());
         } catch (RemoteException e) {
             predictor.stopPrediction();
+        } finally {
+            Session.dispose(listener);
         }
     }
 ```
