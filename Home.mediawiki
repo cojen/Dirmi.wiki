@@ -11,10 +11,6 @@ Dirmi is designed for high performance, and it exceeds the performance of Java R
 
 Dirmi doesn't support [https://en.wikipedia.org/wiki/Distributed_garbage_collection distributed garbage collection], a feature available in Java RMI. This feature was available to Dirmi v1, but it was complicated, inefficient, and it couldn't collect cyclic object graphs. Remote objects must be explicitly [http://cojen.github.io/Dirmi/javadoc/org.cojen.dirmi/org/cojen/dirmi/Disposer.html disposed] to release memory on both the client and the server.
 
-== Links ==
-
-* [https://cojen.github.io/Dirmi/javadoc/org.cojen.dirmi/org/cojen/dirmi/package-summary.html Javadocs]
-
 == Sample ==
 
 Dirmi is superficially similar to Java RMI in that it requires interfaces to define remote objects. Like RMI, the interface must extend Remote, and each method must declare throwing RemoteException or a superclass. Dirmi allows alternate exceptions to be declared, using the RemoteFailure annotation.
