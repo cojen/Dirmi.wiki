@@ -9,7 +9,7 @@ Dirmi is replacement for Java RMI which supports bidirectional remote objects an
 
 Dirmi is designed for high performance, and it exceeds the performance of Java RMI. Unlike RMI, Dirmi does not have any firewall restrictions. Only one port needs to be opened for accepting sockets, and both client and server can export remote objects through it.
 
-Dirmi doesn't support [https://en.wikipedia.org/wiki/Distributed_garbage_collection distributed garbage collection], a feature available in Java RMI. Remote objects must be explicitly [http://cojen.github.io/Dirmi/javadoc/org.cojen.dirmi/org/cojen/dirmi/Disposer.html disposed] to release memory on both the client and the server. Remote objects are automatically disposed when sessions are closed, or when the connection is lost. It should be noted that distributed GC was available to Dirmi v1, but it was complicated, inefficient, and it couldn't collect cyclic object graphs. 
+Dirmi doesn't support [https://en.wikipedia.org/wiki/Distributed_garbage_collection distributed garbage collection], a feature available in Java RMI. Remote objects must be explicitly [http://cojen.github.io/Dirmi/javadoc/org.cojen.dirmi/org/cojen/dirmi/Disposer.html disposed] to release memory on both the client and the server. Remote objects are automatically disposed when sessions are closed, or when the connection is lost. It should be noted that distributed GC was available to Dirmi v1, but it was complicated, inefficient, and it couldn't collect cyclic object graphs. (The feature will be available again in version 2.4.0, but with a simpler design).
 
 == Sample ==
 
