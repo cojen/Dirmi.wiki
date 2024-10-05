@@ -12,7 +12,7 @@ The `Environment` instance now is acting as both the client and the server.
     env.export("main", new TestObjServer());
 
     // Access the client-side session and the root remote object.
-    Session session = env.connect(TestObj.class, "main", null);
+    Session<TestObj> session = env.connect(TestObj.class, "main", null);
     TestObj test = session.root();
 ```
 
@@ -29,7 +29,7 @@ Testing in this fashion doesn't use true network sockets, but instead uses proce
 
     Environment clientEnv = Environment.create();
     // Connect with the local port which was automatically selected.
-    Session session = clientEnv.connect(TestObj.class, "main", "localhost", localPort);
+    Session<TestObj> session = clientEnv.connect(TestObj.class, "main", "localhost", localPort);
     TestObj test = session.root();
 ```
 
