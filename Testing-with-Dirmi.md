@@ -5,7 +5,7 @@ For writing tests which use Dirmi, the easiest thing to do is to create an [`Env
     env.connector(Connector.local(env));
 ```
 
-The `Environment` instance now is acting as both the client and the server.
+The `Environment` instance is now is acting as both the client and the server.
 
 ```java
     // Export the root server-side object.
