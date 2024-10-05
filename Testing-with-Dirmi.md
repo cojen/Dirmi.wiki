@@ -11,7 +11,7 @@ The `Environment` instance now is acting as both the client and the server.
     // Export the root server-side object.
     env.export("main", new TestObjServer());
 
-    // Access the client-side session and root remote object.
+    // Access the client-side session and the root remote object.
     Session session = env.connect(TestObj.class, "main", null);
     TestObj test = session.root();
 ```
