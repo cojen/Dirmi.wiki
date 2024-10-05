@@ -1,0 +1,36 @@
+For writing tests which use Dirmi, the easiest thing to do is to create an [`Environment`](https://cojen.github.io/Dirmi/javadoc/org.cojen.dirmi/org/cojen/dirmi/Environment.html) which uses a local [`Connector`](https://cojen.github.io/Dirmi/javadoc/org.cojen.dirmi/org/cojen/dirmi/Connector.html#local(org.cojen.dirmi.Environment)):
+
+```java
+    Environment env = Environment.create();
+    env.connector(Connector.local(env));
+```
+
+The `Environment` instance now is acting as both the client and the server.
+
+```java
+    // Export the root server-side object.
+    env.export("main", new TestObjServer());
+
+    // Access the client-side session and root remote object.
+    Session session = env.connect(TestObj.class, "main", null);
+    TestObj test = session.root();
+```
+
+Testing in this fashion doesn't use true network sockets, but instead uses process-local pipes. To test with actual sockets without worrying about port collisions, create a `ServerSocket` which automatically selects an available port:
+
+```java
+    // Passing 0 indicates that the port number should be automatically selected.
+    ServerSocket ss = new ServerSocket(0);
+    int localPort = ss.getLocalPort();
+
+    Environment serverEnv = Environment.create();
+    serverEnv.export("main", new TestObjServer());
+    serverEnv.acceptAll(ss);
+
+    Environment clientEnv = Environment.create();
+    // Connect with the local port which was automatically selected.
+    Session session = clientEnv.connect(TestObj.class, "main", "localhost", localPort);
+    TestObj test = session.root();
+```
+
+Be sure to close both environments when the test finishes to ensure that all sockets are closed.
