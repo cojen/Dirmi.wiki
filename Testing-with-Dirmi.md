@@ -43,3 +43,6 @@ A background task detects when a session can no longer communicate with its remo
     Session<?> session = Session.access(obj);
     session.reconnect();
 ```
+
+To control how responsive the reconnect is, adjust the [reconnect delay.](https://cojen.github.io/Dirmi/javadoc/org.cojen.dirmi/org/cojen/dirmi/Environment.html#reconnectDelayMillis(int))
+
