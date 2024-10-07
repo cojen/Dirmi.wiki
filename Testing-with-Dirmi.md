@@ -34,3 +34,12 @@ Testing in this fashion doesn't use true network sockets, but instead uses proce
 ```
 
 Be sure to close both environments when the test finishes to ensure that all sockets are closed.
+
+### Connection failure testing
+
+A background task detects when a session can no longer communicate with its remote peer and initiates a reconnect sequence. In the meantime, all operations against existing remote objects will throw a remote exception. Objects which are [`Restorable`](https://cojen.github.io/Dirmi/javadoc/org.cojen.dirmi/org/cojen/dirmi/Restorable.html) (including the root object) should automatically work again when the reconnect completes. To test this behavior, an explicit [`reconnect`](https://cojen.github.io/Dirmi/javadoc/org.cojen.dirmi/org/cojen/dirmi/Session.html#reconnect()) can be initiated at any time.
+
+```java
+    Session<?> session = Session.access(obj);
+    session.reconnect();
+```
