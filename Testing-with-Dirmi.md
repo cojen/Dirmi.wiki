@@ -44,5 +44,5 @@ A background task detects when a session can no longer communicate with its remo
     session.reconnect();
 ```
 
-To control how responsive the reconnect is, adjust the [reconnect delay.](https://cojen.github.io/Dirmi/javadoc/org.cojen.dirmi/org/cojen/dirmi/Environment.html#reconnectDelayMillis(int))
+To control how responsive the reconnect is, adjust the [reconnect delay](https://cojen.github.io/Dirmi/javadoc/org.cojen.dirmi/org/cojen/dirmi/Environment.html#reconnectDelayMillis(int)). To have any effect, this setting must be made against the environment before connecting the session.
 
