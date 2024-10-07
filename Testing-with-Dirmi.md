@@ -37,7 +37,7 @@ Be sure to close both environments when the test finishes to ensure that all soc
 
 ### Connection failure testing
 
-A background task detects when a session can no longer communicate with its remote peer and initiates a reconnect sequence. In the meantime, all operations against existing remote objects will throw a remote exception. Objects which are [`Restorable`](https://cojen.github.io/Dirmi/javadoc/org.cojen.dirmi/org/cojen/dirmi/Restorable.html) (including the root object) should automatically work again when the reconnect completes. To test this behavior, an explicit [`reconnect`](https://cojen.github.io/Dirmi/javadoc/org.cojen.dirmi/org/cojen/dirmi/Session.html#reconnect()) can be initiated at any time.
+A background task detects when a session can no longer communicate with its remote peer, and it initiates a reconnect sequence when this happens. In the meantime, all operations against existing remote objects will throw a remote exception. Objects which are [`Restorable`](https://cojen.github.io/Dirmi/javadoc/org.cojen.dirmi/org/cojen/dirmi/Restorable.html) (including the root object) should automatically work again when the reconnect completes. To test this behavior, an explicit [`reconnect`](https://cojen.github.io/Dirmi/javadoc/org.cojen.dirmi/org/cojen/dirmi/Session.html#reconnect()) can be initiated at any time.
 
 ```java
     Session<?> session = Session.access(obj);
